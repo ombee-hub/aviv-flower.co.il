@@ -64,7 +64,7 @@
     '#pv-accept:hover,#pv-accept:focus-visible{background:#3d5f13;border-color:#3d5f13}',
     '#pv-decline:hover,#pv-decline:focus-visible{background:#7a1219;border-color:#7a1219}',
     '#privacy-banner .pv-btns button:focus-visible{outline:2px solid #fff;outline-offset:2px}',
-    '@media(max-width:640px){#privacy-banner{padding:14px 16px;gap:12px}#privacy-banner .pv-btns{width:100%}#privacy-banner .pv-btns button{flex:1}}'
+    '@media(max-width:640px){#privacy-banner{padding:14px 16px;gap:12px}#privacy-banner .pv-btns{width:100%;padding-left:62px;box-sizing:border-box}#privacy-banner .pv-btns button{flex:1}}'
   ].join('\n');
 
   var styleEl = document.createElement('style');

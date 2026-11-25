@@ -292,10 +292,13 @@
     if (guideBar.style.display === 'block') guideBar.style.top = (e.clientY + 14) + 'px';
   });
 
-  /* keep the floating button above the cookie banner while it is showing */
+  /* while the cookie banner shows, sit on it, level with its Accept / Decline buttons */
   function liftAboveBanner() {
     var banner = document.getElementById('privacy-banner');
-    btn.style.bottom = banner ? (banner.offsetHeight + 12) + 'px' : '';
+    var row = banner && banner.querySelector('.pv-btns');
+    if (!row) { btn.style.bottom = ''; return; }
+    var fromBottom = banner.offsetHeight - (row.offsetTop + row.offsetHeight / 2);
+    btn.style.bottom = Math.round(fromBottom - btn.offsetHeight / 2) + 'px';
   }
   new MutationObserver(liftAboveBanner).observe(document.body, { childList: true });
   window.addEventListener('resize', liftAboveBanner);
