@@ -518,7 +518,7 @@ html.drawer-open{overflow:hidden}
 .legal li{margin:0 0 10px;line-height:1.6}
 .legal a{color:var(--leaf-deep);font-weight:600;text-decoration:underline;text-underline-offset:2px}
 .legal a:hover,.legal a:focus-visible{color:var(--hover)}
-.legal code{font-family:var(--mono);font-size:13px;background:#fff;border:1px solid var(--hairline);border-radius:4px;padding:1px 6px;color:var(--ink)}
+.legal code{font-family:var(--sans);font-size:14px;font-weight:700;background:#eef3e2;border-radius:6px;padding:3px 9px;color:var(--btn-green);white-space:nowrap}
 .legal-table{overflow-x:auto;margin:0 0 20px;border:1px solid var(--hairline);border-radius:10px;background:#fff}
 .legal-table table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:520px}
 .legal-table th{text-align:left;font-family:var(--sans);font-size:13.5px;letter-spacing:.04em;font-weight:600;color:var(--leaf-deep);background:var(--paper);padding:12px 14px;border-bottom:1px solid var(--hairline)}
@@ -551,3 +551,47 @@ html.drawer-open{overflow:hidden}
 @media(max-width:640px){.legal-card div{grid-template-columns:1fr;gap:2px}}
 .foot-legal{display:inline-flex;align-items:center}
 .foot-sep{display:inline-block;width:1px;height:14px;background:currentColor;opacity:.45;margin:0 14px}
+
+/* ---------- legal pages, OMBee / Agrosoft look ---------- */
+.legal-intro{background:#eef3e2;border-left:4px solid var(--btn-green);border-radius:12px;padding:20px 24px;margin:0 0 28px}
+.legal-intro .legal-updated{margin:0 0 8px!important;font-weight:700!important;color:var(--btn-green)!important}
+.legal-intro p:last-child{margin:0}
+.legal h3{position:relative;padding-left:16px;font-size:24px}
+.legal h3::before{content:"";position:absolute;left:0;top:.18em;bottom:.18em;width:4px;border-radius:2px;background:var(--btn-green)}
+.legal-toc{margin-bottom:44px}
+.legal ul.check-list{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px 28px;margin:4px 0 24px}
+.legal ul.check-list li{position:relative;padding-left:32px;margin:0}
+.legal ul.check-list li::before{content:"";position:absolute;left:0;top:2px;width:20px;height:20px;border-radius:50%;background:var(--btn-green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/13px no-repeat}
+.legal-contacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:8px 0 24px}
+.legal-contact{background:#eef3e2;border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.legal-contact span{font-size:13px;font-weight:700;color:var(--btn-green)}
+.legal-contact strong{font-size:15px;color:var(--ink);font-weight:700;line-height:1.45;word-break:break-word}
+.legal-contact strong a{color:var(--ink);text-decoration:none}
+.legal-contact strong a:hover,.legal-contact strong a:focus-visible{color:var(--hover);text-decoration:underline}
+@media(max-width:640px){.legal ul.check-list{grid-template-columns:1fr}}
+.legal-contact.wide{grid-column:1/-1}
+.legal-contact strong a{font-weight:700}
+
+/* ---------- legal page hero: centered band, like the OMBee / Agrosoft legal pages ---------- */
+.legal-hero{
+  position:relative;overflow:hidden;text-align:center;border-bottom:none;padding:100px 0 92px;
+  background:
+    radial-gradient(ellipse 60% 90% at 8% 0%,rgba(134,178,62,.45),transparent 60%),
+    radial-gradient(ellipse 45% 70% at 100% 100%,rgba(163,26,34,.22),transparent 60%),
+    radial-gradient(ellipse 40% 60% at 92% 10%,rgba(134,178,62,.18),transparent 60%),
+    linear-gradient(135deg,#1f2a0c 0%,#2f4512 55%,#3d5f13 100%);
+}
+.legal-hero::before,.legal-hero::after{content:"";position:absolute;border-radius:50%;border:1.5px solid rgba(184,217,122,.18);pointer-events:none}
+.legal-hero::before{width:520px;height:520px;left:-160px;top:-260px}
+.legal-hero::after{width:420px;height:420px;right:-120px;bottom:-250px;border-color:rgba(255,255,255,.12)}
+.legal-hero .wrap{position:relative;z-index:1}
+.legal-hero .kicker{justify-content:center;color:#cfe3a6;margin-bottom:22px}
+.legal-hero .kicker::before,.legal-hero .kicker::after{content:"";width:34px;height:1px;background:#b8d97a}
+.legal-hero h1{color:#fff;margin-bottom:18px}
+.legal-hero h1 em{color:#b8d97a}
+.legal-hero p{margin:0 auto;color:#e3ecd0;font-size:19px}
+.legal-hero p + p{margin-top:12px}
+.legal-hero .legal-updated{color:#cfe3a6!important}
+.legal-hero .legal-updated + *{margin-top:0}
+@media(max-width:640px){.legal-hero{padding:64px 0 58px}.legal-hero::before{width:320px;height:320px;left:-140px;top:-170px}.legal-hero::after{display:none}}
+.legal-hero + section .legal{margin-left:auto;margin-right:auto}
