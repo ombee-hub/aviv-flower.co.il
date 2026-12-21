@@ -15,16 +15,78 @@
 
   /* ---------- dropdown sub-menus (chevron opens/closes) ---------- */
   var IS_ZH = (document.documentElement.lang || 'en').toLowerCase().indexOf('zh') === 0;
+  /* menu icons: 24px line drawings, drawn in the current text colour */
+  var ICONS = {
+    flower: '<circle cx="12" cy="12" r="2.5"/><path d="M12 9.5C12 6 14 4 12 2c-2 2 0 4 0 7.5zM14.5 12c3.5 0 5.5 2 7.5 0-2-2-4 0-7.5 0zM12 14.5c0 3.5-2 5.5 0 7.5 2-2 0-4 0-7.5zM9.5 12C6 12 4 10 2 12c2 2 4 0 7.5 0z"/>',
+    grid: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+    basket: '<path d="M3 10h18l-2 10H5L3 10z"/><path d="M8 10l4-6 4 6M9 14v3M15 14v3"/>',
+    leaf: '<path d="M5 19c0-9 6-14 15-15-1 9-6 15-15 15z"/><path d="M5 19l8-8"/>',
+    blossom: '<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>',
+    citrus: '<circle cx="12" cy="13" r="8"/><path d="M12 5v16M5 10l14 6M5 16l14-6"/><path d="M12 5c0-1.5 1-3 3-3"/>',
+    carrot: '<path d="M15 9L4 20l9-3 4-5"/><path d="M15 9c.5-2.5 2-4.5 5-5M15 9c2.5-.5 4.5-2 5-5M8 15l2 2"/>',
+    info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
+    sprout: '<path d="M12 21v-8"/><path d="M12 13c0-4 3-6 7-6 0 4-3 6-7 6zM12 15c0-3-2.5-5-6-5 0 3 2.5 5 6 5z"/>',
+    truck: '<path d="M2 7h11v9H2zM13 10h4l3 3v3h-7z"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>',
+    target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',
+    building: '<path d="M4 21V5l8-3 8 3v16"/><path d="M9 21v-5h6v5M8 8h2M14 8h2M8 12h2M14 12h2"/>',
+    news: '<path d="M4 5h13v15H6a2 2 0 0 1-2-2V5z"/><path d="M17 9h3v9a2 2 0 0 1-2 2"/><path d="M7 9h7M7 13h7M7 17h4"/>',
+    calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+    mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+    mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+    vase: '<path d="M9 3h6M10 3v3c-3 2-4 5-4 8 0 4 2 7 6 7s6-3 6-7c0-3-1-6-4-8V3"/>'
+  };
   var SUBMENUS = IS_ZH ? [
-    { href: 'flowers.html', items: [['flowers.html', '鲜花目录'], ['flowers-selection.html', '品种一览']] },
-    { href: 'produce.html', items: [['produce.html', '全部农产品'], ['herbs.html', '新鲜香草'], ['edible-flowers.html', '食用花卉'], ['exotic-fruits.html', '稀有水果'], ['vegetables.html', '特色蔬菜']] },
-    { href: 'about.html', items: [['about.html', '关于我们'], ['growers.html', '精英种植户'], ['operations.html', '运营流程'], ['vision.html', '愿景与目标'], ['germany.html', 'Aviv 德国公司']] },
-    { href: 'news.html', items: [['news.html', '全部新闻'], ['news-events.html', '展会活动'], ['news-press.html', '媒体报道'], ['news-newsletters.html', '订阅通讯'], ['news-vase.html', '花瓶之外']] }
+    { href: 'flowers.html', head: '我们的鲜花', items: [
+      ['flowers.html', '鲜花目录', 'HARMONIE 全系列', 'flower'],
+      ['flowers-selection.html', '品种一览', '按科属 A–Z 浏览', 'grid']
+    ] },
+    { href: 'produce.html', head: '来自田间', items: [
+      ['produce.html', '全部农产品', '所有产品线', 'basket'],
+      ['herbs.html', '新鲜香草', '每日采收的烹饪香草', 'leaf'],
+      ['edible-flowers.html', '食用花卉', '用于摆盘与甜点的花瓣', 'blossom'],
+      ['exotic-fruits.html', '稀有水果', '迷你柑橘、无花果等', 'citrus'],
+      ['vegetables.html', '特色蔬菜', '特色蔬菜项目', 'carrot']
+    ] },
+    { href: 'about.html', head: '认识 Aviv', items: [
+      ['about.html', '关于我们', '始于 1988 年', 'info'],
+      ['growers.html', '精英种植户', '遍布以色列的合作农场', 'sprout'],
+      ['operations.html', '运营流程', '从田间到拍卖钟', 'truck'],
+      ['vision.html', '愿景与目标', '我们的方向', 'target'],
+      ['germany.html', 'Aviv 德国公司', 'Aviv Agrarprodukte GmbH', 'building']
+    ] },
+    { href: 'news.html', head: '最新动态', items: [
+      ['news.html', '全部新闻', 'Aviv 最新消息', 'news'],
+      ['news-events.html', '展会活动', '展会与开放日', 'calendar'],
+      ['news-press.html', '媒体报道', '媒体中的 Aviv', 'mic'],
+      ['news-newsletters.html', '订阅通讯', '每季邮件通讯', 'mail'],
+      ['news-vase.html', '花瓶之外', '花卉世界的故事', 'vase']
+    ] }
   ] : [
-    { href: 'flowers.html', items: [['flowers.html', 'Flower catalogue'], ['flowers-selection.html', 'Flower selection']] },
-    { href: 'produce.html', items: [['produce.html', 'All fresh produce'], ['herbs.html', 'Herbs'], ['edible-flowers.html', 'Edible flowers'], ['exotic-fruits.html', 'Exotic fruits'], ['vegetables.html', 'Vegetables']] },
-    { href: 'about.html', items: [['about.html', 'About us'], ['growers.html', 'Our growers'], ['operations.html', 'Our operations'], ['vision.html', 'Vision & goals'], ['germany.html', 'Aviv Germany']] },
-    { href: 'news.html', items: [['news.html', 'All news'], ['news-events.html', 'Events'], ['news-press.html', 'From the press'], ['news-newsletters.html', 'Newsletters'], ['news-vase.html', 'Out of the Vase']] }
+    { href: 'flowers.html', head: 'Our flowers', items: [
+      ['flowers.html', 'Flower catalogue', 'The full HARMONIE range', 'flower'],
+      ['flowers-selection.html', 'Flower selection', 'Browse by family A–Z', 'grid']
+    ] },
+    { href: 'produce.html', head: 'Fresh from the field', items: [
+      ['produce.html', 'All fresh produce', 'Every produce line', 'basket'],
+      ['herbs.html', 'Herbs', 'Culinary herbs, cut daily', 'leaf'],
+      ['edible-flowers.html', 'Edible flowers', 'Petals for plating & patisserie', 'blossom'],
+      ['exotic-fruits.html', 'Exotic fruits', 'Mini-citrus, figs and more', 'citrus'],
+      ['vegetables.html', 'Vegetables', 'Specialty vegetable programs', 'carrot']
+    ] },
+    { href: 'about.html', head: 'Get to know Aviv', items: [
+      ['about.html', 'About us', 'Our story since 1988', 'info'],
+      ['growers.html', 'Our growers', 'Partner farms across Israel', 'sprout'],
+      ['operations.html', 'Our operations', 'From field to auction clock', 'truck'],
+      ['vision.html', 'Vision & goals', 'Where we\'re heading', 'target'],
+      ['germany.html', 'Aviv Germany', 'Aviv Agrarprodukte GmbH', 'building']
+    ] },
+    { href: 'news.html', head: 'What\'s new', items: [
+      ['news.html', 'All news', 'Updates from Aviv', 'news'],
+      ['news-events.html', 'Events', 'Trade shows & open days', 'calendar'],
+      ['news-press.html', 'From the press', 'Aviv in the media', 'mic'],
+      ['news-newsletters.html', 'Newsletters', 'Season notes by email', 'mail'],
+      ['news-vase.html', 'Out of the Vase', 'Stories from the flower world', 'vase']
+    ] }
   ];
 
   function closeAllSubs() {
@@ -53,10 +115,19 @@
 
     var m = document.createElement('div');
     m.className = 'sub-menu';
+    /* desktop: a label, then items with icon, title and a short line (the drawer shows titles only) */
+    var head = document.createElement('div');
+    head.className = 'sub-head';
+    head.textContent = cfg.head;
+    m.appendChild(head);
     cfg.items.forEach(function (it) {
       var s = document.createElement('a');
       s.href = it[0];
-      s.textContent = it[1];
+      s.className = 'sub-item';
+      s.innerHTML = '<span class="sub-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+        ICONS[it[3]] + '</svg></span><strong></strong><small></small>';
+      s.querySelector('strong').textContent = it[1];
+      s.querySelector('small').textContent = it[2];
       m.appendChild(s);
     });
     item.appendChild(m);
@@ -116,6 +187,22 @@
   nav.setAttribute('aria-label', 'Mobile');
   nav.innerHTML = links.innerHTML;
   drawer.appendChild(nav);
+
+  /* drawer sub-menus fold open and shut with their arrow; the current page's group starts open */
+  Array.prototype.forEach.call(nav.querySelectorAll('.nav-item'), function (item) {
+    var t = item.querySelector('.sub-toggle');
+    if (!t) return;
+    item.classList.remove('open');
+    var current = !!item.querySelector('[aria-current="page"]');
+    item.classList.toggle('open', current);
+    t.setAttribute('aria-expanded', String(current));
+    t.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var o = !item.classList.contains('open');
+      item.classList.toggle('open', o);
+      t.setAttribute('aria-expanded', String(o));
+    });
+  });
 
   /* language choice, same options (and flags) as the header switcher */
   var headerLang = navwrap.querySelector('.lang-menu');
@@ -181,4 +268,47 @@
   }
   if (desktop.addEventListener) desktop.addEventListener('change', onDesktop);
   else if (desktop.addListener) desktop.addListener(onDesktop); /* older browsers */
+})();
+
+/* ---------- stats: numbers count up from 0 when the row scrolls into view ---------- */
+(function () {
+  'use strict';
+
+  var stats = document.querySelectorAll('.stat b');
+  if (!stats.length || !('IntersectionObserver' in window)) return;
+  /* "Pause Animations" in the accessibility panel: leave the numbers as they are */
+  if (document.documentElement.classList.contains('a11y-noanim-1')) return;
+
+  var items = [];
+  Array.prototype.forEach.call(stats, function (b) {
+    var node = b.firstChild;
+    if (!node || node.nodeType !== 3) return;
+    var target = parseInt(node.nodeValue, 10);
+    var suffix = b.querySelector('i');
+    /* ranges such as "2–5°C" stay as written */
+    if (isNaN(target) || (suffix && /^[–-]/.test(suffix.textContent))) return;
+    node.nodeValue = '0';
+    items.push({ el: b, node: node, target: target });
+  });
+
+  function run(item) {
+    var start = null, DURATION = 1600;
+    function step(t) {
+      if (start === null) start = t;
+      var p = Math.min((t - start) / DURATION, 1);
+      var eased = 1 - Math.pow(1 - p, 3); /* ease-out */
+      item.node.nodeValue = String(Math.round(item.target * eased));
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      items.forEach(function (it) { if (it.el === e.target) run(it); });
+    });
+  }, { threshold: 0.4 });
+  items.forEach(function (it) { io.observe(it.el); });
 })();
